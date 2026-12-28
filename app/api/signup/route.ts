@@ -15,7 +15,7 @@ const users = new Map<string, StoredUser>();
 
 export async function POST(request: Request) {
   try {
-    const body = request.json() as unknown as SignupPayload;
+    const body = (await request.json()) as SignupPayload;
 
     const email = body.email.trim().toLowerCase();
     const name = body.name.trim();
